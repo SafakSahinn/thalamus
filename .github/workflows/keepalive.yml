@@ -1,0 +1,31 @@
+name: Supabase keepalive
+
+# Supabase pauses free-tier projects after ~7 days without activity.
+# A tiny read through PostgREST every 3 days counts as activity.
+# If the project is already paused, this job fails and GitHub emails the owner.
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 20 --max-time 30 \
+            "$SUPABASE_URL/rest/v1/users?select=google_sub&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY")
+          echo "HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "::error::Supabase did not answer (HTTP $code). The project may be paused: open the dashboard and press Resume."
+            exit 1
+          fi
