@@ -42,6 +42,7 @@ export default {
     info: 'Notlar önce bu cihaza kaydedilir, internet varken birkaç saniye içinde Google Drive’ındaki {folder} klasörüne gider. Diğer cihazların uygulamayı açtığında ya da yarım dakika içinde güncellenir. Çevrimdışıyken de yazabilirsin.',
     signOut: 'Bu cihazda çıkış yap',
     signOutHint: 'Notların Drive’ında kalır; tekrar giriş yapınca geri gelir.',
+    signOutPending: '{count} değişiklik henüz Drive’a gönderilemedi (internet ya da sunucu sorunu). Çıkış yaparsan bu cihazdan silinirler.\n\nTamam dersen önce bu değişiklikler yedek dosyası olarak indirilir, sonra çıkış yapılır (Ayarlar → Yedekten geri yükle ile geri alabilirsin). Vazgeç dersen çıkış yapılmaz.',
     noCloud: 'Bulut ayarlanmadı: notlar yalnızca bu tarayıcıda tutuluyor. Düzenli olarak yedek almayı unutma.',
   },
   emails: {

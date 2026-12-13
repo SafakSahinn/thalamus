@@ -43,7 +43,11 @@ export default {
     syncNow: 'Sync now',
     info: 'Notes are saved on this device first and, when you’re online, reach the {folder} folder in your Google Drive within a few seconds. Your other devices update when they open the app or within half a minute. You can keep writing offline.',
     signOut: 'Sign out on this device',
-    signOutHint: 'Your notes stay in your Drive and come back when you sign in again.',
+    signOutPending: {
+      one: '{count} change has not reached Drive yet (network or server problem). Signing out would delete it from this device.\n\nOK first downloads it as a backup file, then signs out (bring it back with Settings → Restore from backup). Cancel keeps you signed in.',
+      other: '{count} changes have not reached Drive yet (network or server problem). Signing out would delete them from this device.\n\nOK first downloads them as a backup file, then signs out (bring them back with Settings → Restore from backup). Cancel keeps you signed in.',
+    },
+    signOutHint:'Your notes stay in your Drive and come back when you sign in again.',
     noCloud: 'Cloud is not set up: notes are kept only in this browser. Remember to back up regularly.',
   },
   emails: {

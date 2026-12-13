@@ -729,9 +729,15 @@ export function startSync() {
 
 // ---------- hesap ----------
 
-export async function signOut() {
+/**
+ * Signs out on this device. If some changes could not reach Drive (offline, server down),
+ * nothing is cleared and they are returned, so the caller can warn and save a backup first.
+ */
+export async function signOut(opts?: { force?: boolean }): Promise<{ pending: Note[] } | void> {
   await writePending();
   await push().catch(() => undefined);
+  const left = await (await db()).getAll('outbox');
+  if (left.length && !opts?.force) return { pending: left };
   await clearAll();
   location.hash = '#/';
   location.reload();

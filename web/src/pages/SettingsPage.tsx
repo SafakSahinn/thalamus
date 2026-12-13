@@ -165,6 +165,15 @@ export default function SettingsPage() {
     download(t('settings.backupFile', { date: new Date().toISOString().slice(0, 10) }), JSON.stringify(data));
   };
 
+  const doSignOut = async () => {
+    const r = await signOut();
+    if (!r) return;
+    if (!window.confirm(t('settings.account.signOutPending', { count: r.pending.length }))) return;
+    const data = { app: 'thalamus', version: 1, exported_at: new Date().toISOString(), notes: r.pending };
+    download(t('settings.backupFile', { date: new Date().toISOString().slice(0, 10) }), JSON.stringify(data));
+    await signOut({ force: true });
+  };
+
   const importJson = () => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -209,7 +218,7 @@ export default function SettingsPage() {
             {sync.error && <p className="err small">{sync.error}</p>}
             <p className="muted small">{t.rich('settings.account.info', { folder: <b>Thalamus</b> })}</p>
             <div className="row">
-              <button className="btn signout" onClick={() => void signOut()}>
+              <button className="btn signout" onClick={() => void doSignOut()}>
                 <span aria-hidden="true">⎋</span> {t('settings.account.signOut')}
               </button>
               <span className="muted small">{t('settings.account.signOutHint')}</span>
